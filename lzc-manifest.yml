@@ -53,8 +53,8 @@ services:
     depends_on:
       - douyin
   postgres:
-    # upstream: docker.io/timescale/timescaledb-ha:pg17@sha256:379a3bda9c52887b70c2f5d189cb39598d2bdfd855c23dd51ce76615d4f3899a
-    image: registry.lazycat.cloud/peter/timescale/timescaledb-ha:9967e5c4b821813f
+    # upstream: docker.io/timescale/timescaledb-ha:pg17@sha256:28cb8f94548c59c03df7e2f83e8cea0fc1094d3d26e7056d1f2da4d75e41588b
+    image: registry.lazycat.cloud/peter/timescale/timescaledb-ha:93cd46ad2045b5ac
     environment:
       - POSTGRES_DB=dtk
       - POSTGRES_USER=dtk
