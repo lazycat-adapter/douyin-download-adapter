@@ -14,7 +14,9 @@ services:
   douyin:
     # upstream: docker.io/evil0ctal/douyin_tiktok_download_api:5.1.13@sha256:5891f816e6cf7814d9ca5c31b277a06988907a9b4ebc1ede62a7a65b3b046dc4
     image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api:b7473a0bc54ab796
-    command: api
+    run_as: "10001:10001"
+    entrypoint: /bin/sh
+    command: /lzcapp/pkg/content/start-api.sh
     environment:
       - DTK_SECRET_KEY={{ .U.secret_key }}
       - DTK_DATABASE_URL=postgresql+asyncpg://dtk:{{ .U.postgres_password }}@postgres:5432/dtk
@@ -30,7 +32,6 @@ services:
     depends_on:
       - postgres
       - redis
-      - migrate
     healthcheck:
       test: [CMD, python, -c, "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3); raise SystemExit(0 if r.status == 200 else 1)"]
       interval: 20s
@@ -40,6 +41,7 @@ services:
   worker:
     # upstream: docker.io/evil0ctal/douyin_tiktok_download_api:5.1.13@sha256:5891f816e6cf7814d9ca5c31b277a06988907a9b4ebc1ede62a7a65b3b046dc4
     image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api:b7473a0bc54ab796
+    run_as: "10001:10001"
     command: worker
     environment:
       - DTK_SECRET_KEY={{ .U.secret_key }}
@@ -49,19 +51,7 @@ services:
     binds:
       - /lzcapp/var/douyin/media:/var/lib/dtk/media
     depends_on:
-      - postgres
-      - redis
-      - migrate
-  migrate:
-    # upstream: docker.io/evil0ctal/douyin_tiktok_download_api:5.1.13@sha256:5891f816e6cf7814d9ca5c31b277a06988907a9b4ebc1ede62a7a65b3b046dc4
-    image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api:b7473a0bc54ab796
-    command: migrate
-    environment:
-      - DTK_SECRET_KEY={{ .U.secret_key }}
-      - DTK_DATABASE_URL=postgresql+asyncpg://dtk:{{ .U.postgres_password }}@postgres:5432/dtk
-      - DTK_REDIS_URL=redis://:{{ .U.redis_password }}@redis:6379/0
-    depends_on:
-      - postgres
+      - douyin
   postgres:
     # upstream: docker.io/timescale/timescaledb-ha:pg17@sha256:379a3bda9c52887b70c2f5d189cb39598d2bdfd855c23dd51ce76615d4f3899a
     image: registry.lazycat.cloud/peter/timescale/timescaledb-ha:9967e5c4b821813f
@@ -70,6 +60,15 @@ services:
       - POSTGRES_USER=dtk
       - POSTGRES_PASSWORD={{ .U.postgres_password }}
       - POSTGRES_HOST_AUTH_METHOD=scram-sha-256
+      # libpq reads the probe password directly; Compose expands shell variables in healthchecks.
+      - PGPASSWORD={{ .U.postgres_password }}
+    run_as: "1000:1000"
+    healthcheck:
+      test: [CMD, psql, -XAtw, -h, 127.0.0.1, -U, dtk, -d, dtk, -c, "SELECT 1"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 2m
     binds:
       - /lzcapp/var/douyin/postgres:/home/postgres/pgdata/data
   redis:

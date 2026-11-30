@@ -41,14 +41,6 @@ images:
       mode: lazycat
       copy_timeout: 45m
       copy_idle_timeout: 15m
-  - id: migrate
-    target: service
-    service: migrate
-    source: docker.io/evil0ctal/douyin_tiktok_download_api:{source_version}
-    delivery:
-      mode: lazycat
-      copy_timeout: 45m
-      copy_idle_timeout: 15m
   - id: postgres
     target: service
     service: postgres

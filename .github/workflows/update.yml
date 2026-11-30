@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/update.yml
+      - content/**
       - scripts/**
       - tests/**
       - lazycat-action.yml
