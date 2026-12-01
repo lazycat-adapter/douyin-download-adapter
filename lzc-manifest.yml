@@ -26,12 +26,15 @@ services:
       - DTK_CONSOLE_DIR=/app/web/dist
       - DTK_BACKUP_DIR=/var/lib/dtk/backups
       - DTK_MEDIA_DIR=/var/lib/dtk/media
+      - DTK_DOWNLOADER_URL=http://downloader:9100
+      - DTK_DOWNLOADER_TOKEN={{ stable_secret "media_downloader" }}
     binds:
       - /lzcapp/var/douyin/backups:/var/lib/dtk/backups
       - /lzcapp/var/douyin/media:/var/lib/dtk/media
     depends_on:
       - postgres
       - redis
+      - downloader
     healthcheck:
       test: [CMD, python, -c, "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3); raise SystemExit(0 if r.status == 200 else 1)"]
       interval: 20s
@@ -48,10 +51,27 @@ services:
       - DTK_DATABASE_URL=postgresql+asyncpg://dtk:{{ .U.postgres_password }}@postgres:5432/dtk
       - DTK_REDIS_URL=redis://:{{ .U.redis_password }}@redis:6379/0
       - DTK_MEDIA_DIR=/var/lib/dtk/media
+      - DTK_DOWNLOADER_URL=http://downloader:9100
+      - DTK_DOWNLOADER_TOKEN={{ stable_secret "media_downloader" }}
     binds:
       - /lzcapp/var/douyin/media:/var/lib/dtk/media
     depends_on:
       - douyin
+  downloader:
+    image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api-downloader:08dd924aa626b6ff
+    run_as: "10001:10001"
+    environment:
+      - DTK_DOWNLOADER_BIND=0.0.0.0:9100
+      - DTK_DOWNLOADER_ROOT=/var/lib/dtk/media
+      - DTK_DOWNLOADER_TOKEN={{ stable_secret "media_downloader" }}
+    binds:
+      - /lzcapp/var/douyin/media:/var/lib/dtk/media
+    healthcheck:
+      test: [CMD, /usr/local/bin/downloader, healthcheck]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
   postgres:
     # upstream: docker.io/timescale/timescaledb-ha:pg17@sha256:28cb8f94548c59c03df7e2f83e8cea0fc1094d3d26e7056d1f2da4d75e41588b
     image: registry.lazycat.cloud/peter/timescale/timescaledb-ha:93cd46ad2045b5ac

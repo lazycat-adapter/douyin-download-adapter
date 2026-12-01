@@ -30,13 +30,13 @@ class DouyinContractTest(unittest.TestCase):
 
     def test_stack_has_migration_worker_and_persistence(self):
         services = self.manifest["services"]
-        self.assertEqual(set(("douyin", "worker", "postgres", "redis")), set(services))
+        self.assertEqual(set(("douyin", "worker", "downloader", "postgres", "redis")), set(services))
         self.assertIn("/lzcapp/var/douyin/media:/var/lib/dtk/media", services["douyin"]["binds"])
         self.assertIn("/lzcapp/var/douyin/postgres:/home/postgres/pgdata/data", services["postgres"]["binds"])
         self.assertIn("/lzcapp/var/douyin/redis:/data", services["redis"]["binds"])
         self.assertEqual(services["douyin"]["command"], "/lzcapp/pkg/content/start-api.sh")
         self.assertEqual(services["worker"]["command"], "worker")
-        self.assertEqual(set(services["douyin"]["depends_on"]), {"postgres", "redis"})
+        self.assertEqual(set(services["douyin"]["depends_on"]), {"postgres", "redis", "downloader"})
         self.assertEqual(services["worker"]["depends_on"], ["douyin"])
         self.assertEqual(services["postgres"]["healthcheck"]["test"][0], "CMD")
         self.assertIn("SELECT 1", services["postgres"]["healthcheck"]["test"])
@@ -49,6 +49,27 @@ class DouyinContractTest(unittest.TestCase):
             services["redis"]["command"],
             "redis-server --appendonly yes --requirepass '{{ .U.redis_password }}'",
         )
+
+    def test_download_service_is_private_and_writes_to_shared_media(self):
+        services = self.manifest["services"]
+        downloader = services["downloader"]
+        media = "/lzcapp/var/douyin/media:/var/lib/dtk/media"
+        shared_token = 'DTK_DOWNLOADER_TOKEN={{ stable_secret "media_downloader" }}'
+        for client in ("douyin", "worker"):
+            self.assertIn("DTK_DOWNLOADER_URL=http://downloader:9100", services[client]["environment"])
+            self.assertIn(shared_token, services[client]["environment"])
+            self.assertIn(media, services[client]["binds"])
+        self.assertEqual(downloader["binds"], [media])
+        self.assertEqual(downloader["run_as"], "10001:10001")
+        self.assertEqual(set(downloader["environment"]), {
+            shared_token, "DTK_DOWNLOADER_BIND=0.0.0.0:9100", "DTK_DOWNLOADER_ROOT=/var/lib/dtk/media",
+        })
+        self.assertEqual(downloader["healthcheck"]["test"], ["CMD", "/usr/local/bin/downloader", "healthcheck"])
+        self.assertEqual(self.manifest["application"]["routes"], ["/=http://douyin:8000"])
+        self.assertTrue(downloader["image"].startswith("registry.lazycat.cloud/"))
+        image = next(i for i in self.action["images"] if i["service"] == "downloader")
+        self.assertEqual(image["source"], "docker.io/evil0ctal/douyin_tiktok_download_api-downloader:{source_version}")
+        self.assertEqual(image["delivery"]["mode"], "lazycat")
 
     def test_api_starts_only_after_successful_migration(self):
         build = yaml.safe_load((ROOT / "lzc-build.yml").read_text())
