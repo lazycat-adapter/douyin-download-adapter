@@ -59,7 +59,8 @@ services:
     depends_on:
       - douyin
   downloader:
-    image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api-downloader:08dd924aa626b6ff
+    # upstream: docker.io/evil0ctal/douyin_tiktok_download_api-downloader:5.1.13@sha256:e1c5767747334abb2a9063d889dbf7ce7ead395571d44ba115147b75ec8a0e8f
+    image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api-downloader:cf55571532b3ca89
     run_as: "10001:10001"
     environment:
       - DTK_DOWNLOADER_BIND=0.0.0.0:9100
@@ -74,8 +75,8 @@ services:
       retries: 3
       start_period: 10s
   postgres:
-    # upstream: docker.io/timescale/timescaledb-ha:pg17@sha256:28cb8f94548c59c03df7e2f83e8cea0fc1094d3d26e7056d1f2da4d75e41588b
-    image: registry.lazycat.cloud/peter/timescale/timescaledb-ha:93cd46ad2045b5ac
+    # upstream: docker.io/timescale/timescaledb-ha:pg17@sha256:5d0270cc0ab45940965fdaffa66a2decfd5500bdfa63ffe2c68571478188ba6c
+    image: registry.lazycat.cloud/peter/timescale/timescaledb-ha:7072ad42673c6e26
     environment:
       - POSTGRES_DB=dtk
       - POSTGRES_USER=dtk

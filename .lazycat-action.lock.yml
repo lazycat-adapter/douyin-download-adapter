@@ -5,8 +5,8 @@ source:
     ref: refs/tags/v5.1.13
     revision: 50f89e8ba23c205e06bfeed78246daf81583276b
     tag: v5.1.13
-fingerprint: sha256:f5cb0265fd0b5c7fa58c2aa22d35fe6bbb5103f01f848b00b92323f1bc4ff06a
-status: submitted
+fingerprint: sha256:a1b1d172e8be743dc81de7f58d4ce13620bd838399154adfd1cebbd32af555d9
+status: packaged
 images:
     - id: douyin
       source_ref: docker.io/evil0ctal/douyin_tiktok_download_api:5.1.13@sha256:5891f816e6cf7814d9ca5c31b277a06988907a9b4ebc1ede62a7a65b3b046dc4
@@ -16,20 +16,24 @@ images:
       source_ref: docker.io/evil0ctal/douyin_tiktok_download_api:5.1.13@sha256:5891f816e6cf7814d9ca5c31b277a06988907a9b4ebc1ede62a7a65b3b046dc4
       source_digest: sha256:5891f816e6cf7814d9ca5c31b277a06988907a9b4ebc1ede62a7a65b3b046dc4
       runtime_ref: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api:b7473a0bc54ab796
+    - id: downloader
+      source_ref: docker.io/evil0ctal/douyin_tiktok_download_api-downloader:5.1.13@sha256:e1c5767747334abb2a9063d889dbf7ce7ead395571d44ba115147b75ec8a0e8f
+      source_digest: sha256:e1c5767747334abb2a9063d889dbf7ce7ead395571d44ba115147b75ec8a0e8f
+      runtime_ref: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api-downloader:cf55571532b3ca89
     - id: postgres
-      source_ref: docker.io/timescale/timescaledb-ha:pg17@sha256:28cb8f94548c59c03df7e2f83e8cea0fc1094d3d26e7056d1f2da4d75e41588b
-      source_digest: sha256:28cb8f94548c59c03df7e2f83e8cea0fc1094d3d26e7056d1f2da4d75e41588b
-      runtime_ref: registry.lazycat.cloud/peter/timescale/timescaledb-ha:93cd46ad2045b5ac
+      source_ref: docker.io/timescale/timescaledb-ha:pg17@sha256:5d0270cc0ab45940965fdaffa66a2decfd5500bdfa63ffe2c68571478188ba6c
+      source_digest: sha256:5d0270cc0ab45940965fdaffa66a2decfd5500bdfa63ffe2c68571478188ba6c
+      runtime_ref: registry.lazycat.cloud/peter/timescale/timescaledb-ha:7072ad42673c6e26
     - id: redis
       source_ref: docker.io/library/redis:8-alpine@sha256:bf33e63600ae8240c9f8b553c8fae427550dae17042bc24b06bbe06d3057c9bc
       source_digest: sha256:bf33e63600ae8240c9f8b553c8fae427550dae17042bc24b06bbe06d3057c9bc
       runtime_ref: registry.lazycat.cloud/peter/library/redis:e9288a1a402d65aa
 application:
     package: cloud.lazycat.app.download.douyin
-    version: 5.1.15
-    lpk_sha256: 5d7b20a78bfa05d68698e4cb89fe9f4c2fa5bca5a5ccfaeff48af47a551339da
+    version: 5.1.18
+    lpk_sha256: 6e88328a53e7955c92f79906245f90f7455025346738dd7bcee199b296312697
     changelog: |-
-        Upstream 5.1.15
+        Upstream 5.1.18
         ## What's new
 
         **Browser signing no longer gets identities cooled for a fault on this side.**
@@ -226,7 +230,7 @@ application:
         **Images / 镜像**: `evil0ctal/douyin_tiktok_download_api` · `evil0ctal/douyin_tiktok_download_api-downloader` · `evil0ctal/douyin_tiktok_download_api-transcriber`
 
         **Full changelog / 完整提交记录**: https://github.com/Evil0ctal/Douyin_TikTok_Download_API/compare/v5.1.12...v5.1.13
-packaged_at: 2026-11-30T02:15:34.811540406Z
+packaged_at: 2026-12-02T07:10:47.862779839Z
 reviews:
     - id: 23986
       source:
@@ -253,7 +257,8 @@ reviews:
       fingerprint: sha256:f5cb0265fd0b5c7fa58c2aa22d35fe6bbb5103f01f848b00b92323f1bc4ff06a
       application_version: 5.1.15
       lpk_sha256: 5d7b20a78bfa05d68698e4cb89fe9f4c2fa5bca5a5ccfaeff48af47a551339da
-      status: waiting
+      status: rejected
+      reason: /mcp 没有添加到 public_path
       created_at: 2026-11-30T02:15:54.922Z
       submitted_at: 2026-11-30T02:15:55.036655102Z
-      checked_at: 2026-11-30T02:15:55.036655704Z
+      checked_at: 2026-12-02T07:03:23.79908356Z
