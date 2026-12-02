@@ -8,6 +8,7 @@ application:
   multi_instance: false
   public_path:
     - /api
+    - /mcp
   routes:
     - /=http://douyin:8000
 services:

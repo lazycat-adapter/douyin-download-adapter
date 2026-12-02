@@ -96,7 +96,7 @@ class DouyinContractTest(unittest.TestCase):
     def test_icon_is_square_and_public_api_path_is_narrow(self):
         with Image.open(ROOT / "icon.png") as image:
             self.assertEqual(image.size, (512, 512))
-        self.assertEqual(self.manifest["application"]["public_path"], ["/api"])
+        self.assertEqual(self.manifest["application"]["public_path"], ["/api", "/mcp"])
 
 
 if __name__ == "__main__":
