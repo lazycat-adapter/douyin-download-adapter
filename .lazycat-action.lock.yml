@@ -6,7 +6,7 @@ source:
     revision: 553cc2a9bd435c46670f0c1e292edd4741988ea1
     tag: v5.2.0
 fingerprint: sha256:3830ddfbc7a0884ee8634272ef0a0b2f9c96de844c39e36fdba886609684a529
-status: packaged
+status: submitted
 images:
     - id: douyin
       source_ref: docker.io/evil0ctal/douyin_tiktok_download_api:5.2.0@sha256:aef99d8b6b5079bd128353349330cd1ebf54c2de62145f3fe586814996f1a22e
@@ -304,3 +304,17 @@ reviews:
       created_at: 2026-12-02T07:11:05.686Z
       submitted_at: 2026-12-02T07:11:05.826447008Z
       checked_at: 2026-12-05T08:06:08.145949013Z
+    - id: 24861
+      source:
+        kind: git
+        version: 5.2.0
+        ref: refs/tags/v5.2.0
+        revision: 553cc2a9bd435c46670f0c1e292edd4741988ea1
+        tag: v5.2.0
+      fingerprint: sha256:3830ddfbc7a0884ee8634272ef0a0b2f9c96de844c39e36fdba886609684a529
+      application_version: 5.2.0
+      lpk_sha256: ca85c7b375b4103a65c7dbb23b74ed8fbe439f3dfb3de3619409e15f2f8f139e
+      status: waiting
+      created_at: 2026-12-06T08:04:17.58Z
+      submitted_at: 2026-12-06T08:04:17.72572411Z
+      checked_at: 2026-12-06T08:04:17.725724734Z
