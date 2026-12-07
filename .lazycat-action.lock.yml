@@ -314,7 +314,7 @@ reviews:
       fingerprint: sha256:3830ddfbc7a0884ee8634272ef0a0b2f9c96de844c39e36fdba886609684a529
       application_version: 5.2.0
       lpk_sha256: ca85c7b375b4103a65c7dbb23b74ed8fbe439f3dfb3de3619409e15f2f8f139e
-      status: waiting
+      status: approved
       created_at: 2026-12-06T08:04:17.58Z
       submitted_at: 2026-12-06T08:04:17.72572411Z
-      checked_at: 2026-12-06T08:04:17.725724734Z
+      checked_at: 2026-12-07T08:39:08.097200602Z
