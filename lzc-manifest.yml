@@ -13,8 +13,8 @@ application:
     - /=http://douyin:8000
 services:
   douyin:
-    # upstream: docker.io/evil0ctal/douyin_tiktok_download_api:5.2.0@sha256:aef99d8b6b5079bd128353349330cd1ebf54c2de62145f3fe586814996f1a22e
-    image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api:236c1b961ad82a9c
+    # upstream: docker.io/evil0ctal/douyin_tiktok_download_api:5.2.1@sha256:f21f7d74676419fb6ff21fc1347f042f6d4545cf92949d3b9c32530169531bca
+    image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api:7a450e96d0cfa9f2
     run_as: "10001:10001"
     entrypoint: /bin/sh
     command: /lzcapp/pkg/content/start-api.sh
@@ -43,8 +43,8 @@ services:
       retries: 10
       start_period: 60s
   worker:
-    # upstream: docker.io/evil0ctal/douyin_tiktok_download_api:5.2.0@sha256:aef99d8b6b5079bd128353349330cd1ebf54c2de62145f3fe586814996f1a22e
-    image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api:236c1b961ad82a9c
+    # upstream: docker.io/evil0ctal/douyin_tiktok_download_api:5.2.1@sha256:f21f7d74676419fb6ff21fc1347f042f6d4545cf92949d3b9c32530169531bca
+    image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api:7a450e96d0cfa9f2
     run_as: "10001:10001"
     command: worker
     environment:
@@ -59,8 +59,8 @@ services:
     depends_on:
       - douyin
   downloader:
-    # upstream: docker.io/evil0ctal/douyin_tiktok_download_api-downloader:5.2.0@sha256:0cd4667e2f5c4074bc2af3d55e3c824247661ce1bf7e81dc2142511c7eadbea0
-    image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api-downloader:6abbb36f74dfa45c
+    # upstream: docker.io/evil0ctal/douyin_tiktok_download_api-downloader:5.2.1@sha256:75f022a9e117cbb13975b06b45ab345b315c193da2cf5b2da522e3ae0f2c621f
+    image: registry.lazycat.cloud/peter/evil0ctal/douyin_tiktok_download_api-downloader:09540276e8fcdf81
     run_as: "10001:10001"
     environment:
       - DTK_DOWNLOADER_BIND=0.0.0.0:9100
@@ -75,8 +75,8 @@ services:
       retries: 3
       start_period: 10s
   postgres:
-    # upstream: docker.io/timescale/timescaledb-ha:pg17@sha256:8fc7f93673df53222aa319777aa9a84bb58f357e15e242381ea71ed676e8c5ac
-    image: registry.lazycat.cloud/peter/timescale/timescaledb-ha:0674228fa452019a
+    # upstream: docker.io/timescale/timescaledb-ha:pg17@sha256:a69268bcb9f24d73a9429b4f58bb4f28b2cdb06e97faf603393de5ed47d1700b
+    image: registry.lazycat.cloud/peter/timescale/timescaledb-ha:a728780ea52a3631
     environment:
       - POSTGRES_DB=dtk
       - POSTGRES_USER=dtk
@@ -94,8 +94,8 @@ services:
     binds:
       - /lzcapp/var/douyin/postgres:/home/postgres/pgdata/data
   redis:
-    # upstream: docker.io/library/redis:8-alpine@sha256:cb0e32462c8623ecb76f888fce6042cba1266daf5daaae2d4dcff397f97af663
-    image: registry.lazycat.cloud/peter/library/redis:6f7dee6a76895e50
+    # upstream: docker.io/library/redis:8-alpine@sha256:784c64a831a6005c2f37c2a3442beb9713360aa91f4c8c89e85af2a0e8428c1d
+    image: registry.lazycat.cloud/peter/library/redis:86ec6aa82b98a06e
     command: redis-server --appendonly yes --requirepass '{{ .U.redis_password }}'
     binds:
       - /lzcapp/var/douyin/redis:/data
